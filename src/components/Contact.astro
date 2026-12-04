@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import mailbox from '../assets/mailbox.webp';
-import mark from '../assets/gm-mark.webp';
+import logo from '../assets/gm-logo.webp';
 import { site, waLink } from '../site';
 
 const columns = [
@@ -30,7 +30,7 @@ const columns = [
     <div class="foot">
       <div class="grid">
         <div class="about">
-          <a class="brand" href="#top"><Image format="webp" quality={72} src={mark} alt="" width={64} densities={[1, 2]} />{site.name}</a>
+          <a class="brand" href="#top"><Image format="webp" quality={85} src={logo} alt={site.name} width={220} densities={[1, 2]} /></a>
           <p>{site.legal} membantu sekolah, kantor, hotel, dan perusahaan dengan software, jaringan, dan sistem keamanan.</p>
         </div>
         {columns.map((col) => (
@@ -83,8 +83,8 @@ const columns = [
 
   .foot { margin-top: -110px; padding: 11rem 4.4rem 2rem; background: #fff; border-radius: 32px; box-shadow: 0 16px 48px rgb(6 86 90 / 0.1); }
   .grid { display: grid; grid-template-columns: 2fr repeat(3, 1fr) 1.5fr; gap: 2rem; }
-  .brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; font-size: 1.2rem; color: var(--ink); }
-  .brand img { width: 64px; height: auto; }
+  .brand { display: inline-block; }
+  .brand img { width: 220px; height: auto; }
   .about p, address p { margin-top: 1rem; font-size: 0.875rem; color: var(--muted); max-width: 22rem; }
   h3 { font-size: 0.95rem; margin-bottom: 0.75rem; }
   ul { list-style: none; margin: 0; padding: 0; }
