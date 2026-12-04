@@ -1,0 +1,190 @@
+---
+import { Image, getImage } from 'astro:assets';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Contact from '../components/Contact.astro';
+import { waLink } from '../site';
+
+import monitor from '../assets/hero.webp';
+import monitorMobile from '../assets/hero-mobile.webp';
+import calendar from '../assets/web.webp';
+import attendance from '../assets/mobile.webp';
+import rack from '../assets/rack.webp';
+import cctv from '../assets/cctv.webp';
+import fiber from '../assets/fiber.webp';
+import cs from '../assets/cs.webp';
+import samara from '../assets/c-samara.webp';
+import palms from '../assets/c-7palms.webp';
+import sereno from '../assets/c-sereno.webp';
+import marlaca from '../assets/c-marlaca.webp';
+import azura from '../assets/c-azura.webp';
+import sman from '../assets/c-sman1jonggat.webp';
+import smkn from '../assets/c-smkn2.webp';
+import bgn from '../assets/c-bgn.webp';
+import ubiquiti from '../assets/b-ubiquiti.webp';
+import mikrotik from '../assets/b-mikrotik.webp';
+import ruijie from '../assets/b-ruijie.webp';
+import tplink from '../assets/b-tplink.webp';
+import dlink from '../assets/b-dlink.webp';
+import tenda from '../assets/b-tenda.webp';
+import tiandy from '../assets/b-tiandy.webp';
+
+const title = 'Guna Multisolusi | Software House & IT Solution di Mataram, NTB';
+const description =
+  'Software, jaringan internet, CCTV, server, dan maintenance untuk sekolah, kantor, hotel, dan perusahaan di Mataram, NTB.';
+
+// Layar HP punya gambar sendiri supaya tidak terpotong.
+const monitorSmall = await getImage({ src: monitorMobile, width: 720, format: 'webp', quality: 72 });
+
+const advantages = [
+  ['Cepat & stabil', 'Topologi dirancang dengan benar, bukan kebetulan.'],
+  ['Aman & rapi', 'Kabel, perangkat, dan akses tertata serta terawat.'],
+  ['Mudah dikembangkan', 'Siap tumbuh mengikuti kebutuhan bisnis Anda.'],
+];
+const services = [
+  { img: cctv, alt: 'Teknisi memasang kamera CCTV di plafon', title: 'CCTV & Server', text: 'Pemasangan kamera pengawas dan server beserta pengadaan perangkatnya.' },
+  { img: fiber, alt: 'Teknisi menarik kabel fiber di tiang', title: 'Internet & Instalasi', text: 'Penyedia jaringan internet, penarikan fiber, dan instalasi yang rapi.' },
+  { img: cs, alt: 'Staf layanan pelanggan memakai headset', title: 'Managed Service', text: 'Tim kami memantau dan merawat sistem Anda, plus layanan purna jual.' },
+];
+const hotels = [
+  [samara, 'Samara Lombok'], [palms, '7 Palms Lombok'], [sereno, 'Sereno Lombok Resort'],
+  [marlaca, 'Marlaca Villas'], [azura, 'Azura Lombok'],
+] as const;
+const institutions = [[sman, 'SMA Negeri 1 Jonggat'], [smkn, 'SMK Negeri 2 Mataram'], [bgn, 'SPPG Lingsar']] as const;
+const brands = [
+  [ubiquiti, 'Ubiquiti'], [mikrotik, 'MikroTik'], [ruijie, 'Ruijie'], [tplink, 'TP-Link'],
+  [dlink, 'D-Link'], [tenda, 'Tenda'], [tiandy, 'Tiandy'],
+] as const;
+const steps = [
+  ['Mendengarkan', 'Kami pahami dulu masalah dan cara kerja Anda.'],
+  ['Menganalisa', 'Kebutuhan dan anggaran dipetakan dengan jelas.'],
+  ['Merancang', 'Solusi paling tepat dan efisien kami rancang.'],
+  ['Implementasi', 'Dipasang, diuji, diserahkan, lalu dirawat.'],
+];
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#08a5a5" />
+    <link rel="icon" type="image/webp" href="/favicon.webp?v=2" />
+  </head>
+  <body id="top">
+    <Nav />
+    <main>
+      <section class="hero">
+        <div class="wrap center">
+          <p class="eyebrow">Software House & IT Solution di Mataram, NTB</p>
+          <h1>Solusi terbaik.<br />Hasil optimal.</h1>
+          <p class="lead">Kami membangun software, jaringan, dan sistem keamanan yang mudah digunakan untuk sekolah, kantor, hotel, dan perusahaan Anda.</p>
+          <div class="actions">
+            <a class="btn" href={waLink()} target="_blank" rel="noopener">Chat via WhatsApp</a>
+            <a class="btn ghost" href="#software">Lihat layanan</a>
+          </div>
+          <div class="stage">
+            <picture>
+              <source media="(max-width: 640px)" srcset={monitorSmall.src} width={340} height={420} />
+              <Image format="webp" quality={72} src={monitor} alt="Contoh tampilan aplikasi monitoring jaringan" widths={[960, 1920]} sizes="(max-width: 1140px) 84vw, 960px" loading="eager" fetchpriority="high" />
+            </picture>
+          </div>
+        </div>
+      </section>
+
+      <section id="software" class="section soft">
+        <div class="wrap">
+          <h2 class="title">Software yang dibuat<br />untuk cara kerja Anda.</h2>
+          <div class="bento">
+            <article class="tile web">
+              <p class="kicker">Website & Aplikasi Web</p>
+              <h3>Company profile, portal, hingga sistem pemesanan.</h3>
+              <Image format="webp" quality={72} src={calendar} alt="Contoh kalender reservasi hotel" widths={[480, 960]} sizes="480px" />
+            </article>
+            <article class="tile mobile">
+              <p class="kicker">Aplikasi Mobile</p>
+              <h3>Android & iOS, satu pengalaman.</h3>
+              <div class="phone"><Image format="webp" quality={72} src={attendance} alt="Contoh aplikasi absensi di ponsel" widths={[204, 408, 612]} sizes="204px" /></div>
+            </article>
+            <article class="tile system">
+              <p class="kicker">Sistem Informasi</p>
+              <h3>Sekolah, kantor, dan hotel rapi dalam satu sistem.</h3>
+              <p class="big">Absensi, inventaris,<br />keuangan, reservasi.</p>
+            </article>
+            <article class="tile">
+              <p class="kicker">Aftersales</p>
+              <h3>Maintenance rutin.<br />Bisnis tanpa drama.</h3>
+              <p class="copy">Kontrol berkala dan dukungan setelah serah terima. Merawat sistem adalah cara menghemat biaya yang lebih besar.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section dark">
+        <div class="wrap">
+          <div class="center">
+            <p class="eyebrow">Jaringan & Infrastruktur</p>
+            <h2 class="title">Fondasi bisnis yang kuat.</h2>
+          </div>
+          <Image format="webp" quality={72} class="wide" src={rack} alt="Teknisi merapikan rack server dan switch jaringan" widths={[640, 1004]} sizes="(max-width: 1200px) 92vw, 1200px" />
+          <ul class="cols three">
+            {advantages.map(([head, text]) => <li><strong>{head}</strong>{text}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section id="layanan" class="section">
+        <div class="wrap">
+          <h2 class="title">Satu mitra untuk semua kebutuhan IT.</h2>
+          <div class="cols three services">
+            {services.map((s) => (
+              <article>
+                <Image format="webp" quality={72} src={s.img} alt={s.alt} widths={[400, 724]} sizes="(max-width: 820px) 92vw, 384px" />
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="klien" class="section clients">
+        <div class="wrap center">
+          <h2 class="title">Dipercaya di Lombok.</h2>
+          <ul class="logos">
+            {hotels.map(([img, name]) => <li><Image format="webp" quality={72} src={img} alt={name} width={200} densities={[1, 2]} /></li>)}
+          </ul>
+          <ul class="logos seals">
+            {institutions.map(([img, name]) => <li><Image format="webp" quality={72} src={img} alt={name} width={120} densities={[1, 2]} /></li>)}
+          </ul>
+          <p class="note">Hotel, villa, sekolah, dan SPPG Lingsar</p>
+        </div>
+      </section>
+
+      <section class="brands soft">
+        <div class="wrap center">
+          <p>Perangkat dari brand yang Anda kenal</p>
+          <ul class="logos">
+            {brands.map(([img, name]) => <li><Image format="webp" quality={72} src={img} alt={name} width={140} densities={[1, 2]} /></li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section id="proses" class="section">
+        <div class="wrap">
+          <h2 class="title">Bukan solusi asal jadi.</h2>
+          <ol class="cols steps">
+            {steps.map(([head, text], i) => <li><h3>{i + 1}. {head}</h3><p>{text}</p></li>)}
+          </ol>
+        </div>
+      </section>
+    </main>
+    <Contact />
+  </body>
+</html>
