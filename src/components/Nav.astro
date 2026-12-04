@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import mark from '../assets/gm-mark.webp';
+import word from '../assets/gm-word.webp';
 import { site, waLink } from '../site';
 
 const links = [
@@ -15,8 +16,8 @@ const links = [
 <header class="bar">
   <div class="wrap inner">
     <a class="brand" href="#top" aria-label={`${site.name}, kembali ke atas`}>
-      <Image format="webp" quality={72} src={mark} alt="" width={56} densities={[1, 2]} loading="eager" />
-      <span>{site.name}</span>
+      <Image format="webp" quality={72} src={mark} alt="" width={56} densities={[1, 2]} loading="eager" class="mark" />
+      <Image format="webp" quality={85} class="word" src={word} alt="" width={214} densities={[1, 2]} loading="eager" />
     </a>
     <nav aria-label="Utama">
       <button class="toggle" type="button" popovertarget="menu" aria-label="Menu"><span></span><span></span><span></span></button>
@@ -53,8 +54,9 @@ const links = [
     border-bottom: 1px solid rgb(0 0 0 / 0.06);
   }
   .inner { display: flex; align-items: center; gap: 1rem; min-height: 52px; }
-  .brand { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; font-weight: 700; font-size: 0.95rem; color: var(--ink); white-space: nowrap; }
-  .brand img { width: 52px; height: auto; }
+  .brand { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; }
+  .brand .mark { width: auto; height: 30px; }
+  .brand .word { width: auto; height: 15px; }
   nav { margin-left: auto; }
   ul { list-style: none; margin: 0; padding: 0; }
   ul a:not(.btn) { display: block; padding: 0.85rem 1.25rem; color: var(--ink-2); font-size: 1.05rem; }
@@ -81,6 +83,12 @@ const links = [
     nav { margin-inline: auto; }
     ul[popover] { display: flex; position: static; max-height: none; padding: 0; border: 0; background: none; box-shadow: none; overflow: visible; }
     ul a:not(.btn) { padding: 0.5rem 0.9rem; font-size: 0.82rem; }
+  }
+  /* Layar sempit, dan rentang tempat menu desktop masih berdesakan: logo diperkecil */
+  @media (max-width: 380px), (min-width: 820px) and (max-width: 1000px) {
+    .brand { gap: 0.35rem; }
+    .brand .mark { height: 24px; }
+    .brand .word { height: 12px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .toggle span { transition: none; }
